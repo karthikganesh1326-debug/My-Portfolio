@@ -176,7 +176,7 @@ function About() {
   return (
     <main
       className=" relative min-h-screen overflow-hidden bg-cover bg-center bg-fixed px-6 pb-24 pt-32 text-white sm:px-12 md:px-20"
-      style={{ backgroundImage: "url('/images/about.png')" }}
+      style={{ backgroundImage: "url('/images/about.jpg')" }}
     >
       {/* Background overlay */}
       <div className="pointer-events-none absolute inset-0 z-0 bg-[#050610]/65" />

@@ -5,6 +5,7 @@ import {
   useTransform,
   useSpring,
   useMotionValue,
+  useMotionValueEvent,
 } from "framer-motion";
 import {
   FaGithub,
@@ -13,7 +14,7 @@ import {
 
 import { Mail } from "lucide-react";
 
-function TiltImage({ src, alt, className }) {
+function TiltImage({ src, alt, className, loading = "lazy" }) {
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
 
@@ -49,6 +50,10 @@ function TiltImage({ src, alt, className }) {
     <motion.img
       src={src}
       alt={alt}
+      width={1600}
+      height={1600}
+      loading={loading}
+      fetchPriority={loading === "eager" ? "high" : "auto"}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -112,6 +117,14 @@ function SpaceExperience() {
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
+  });
+
+  const [loadSecondBackground, setLoadSecondBackground] = useState(false);
+  const [loadThirdBackground, setLoadThirdBackground] = useState(false);
+
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    if (progress >= 0.15) setLoadSecondBackground(true);
+    if (progress >= 0.55) setLoadThirdBackground(true);
   });
 
   // Smooth scroll progress
@@ -185,24 +198,34 @@ function SpaceExperience() {
 
         {/* Background Image 1 */}
         <motion.img
-          src="/images/space11.png"
+          src="/images/space11.jpg"
           alt=""
+          width={2688}
+          height={1512}
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
           style={{ opacity: image1 }}
         />
 
         {/* Background Image 2 */}
         <motion.img
-          src="/images/space12.png"
+          src={loadSecondBackground ? "/images/space12.jpg" : undefined}
           alt=""
+          width={2688}
+          height={1512}
+          loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
           style={{ opacity: image2 }}
         />
 
         {/* Background Image 3 */}
         <motion.img
-          src="/images/space8.png"
+          src={loadThirdBackground ? "/images/space8.jpg" : undefined}
           alt=""
+          width={2688}
+          height={1512}
+          loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
           style={{ opacity: image3 }}
         />
@@ -275,6 +298,7 @@ function SpaceExperience() {
            <TiltImage
   src="/images/kg2.png"
   alt="Karthik"
+  loading="eager"
   className="h-auto w-full max-w-[260px] rounded-2xl object-cover"
 />
 

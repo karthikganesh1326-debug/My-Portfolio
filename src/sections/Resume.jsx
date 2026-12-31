@@ -44,7 +44,7 @@ function Resume() {
     <main
       className="relative min-h-screen w-full overflow-x-hidden bg-cover bg-center bg-fixed px-3 pb-12 pt-28 sm:px-8"
       style={{
-        backgroundImage: "url('/images/space3.png')",
+        backgroundImage: "url('/images/space3.jpg')",
       }}
     >
       {/* Download Button */}

@@ -97,7 +97,7 @@ function Projects() {
   return (
     <main
       className="relative min-h-screen overflow-hidden bg-cover bg-center bg-fixed px-6 pb-28 pt-32 text-white sm:px-12 md:px-20"
-      style={{ backgroundImage: "url('/images/project.png')" }}
+      style={{ backgroundImage: "url('/images/project.jpg')" }}
     >
       {/* Background Overlay */}
       <div className="pointer-events-none absolute inset-0 z-0 bg-[#050610]/65" />
@@ -176,6 +176,9 @@ function Projects() {
                           <motion.img
                             src={project.image}
                             alt={`${project.title} website preview`}
+                            width={1472}
+                            height={699}
+                            loading="lazy"
                             whileHover={{ scale: 1.03 }}
                             transition={{ duration: 0.5 }}
                             className="block h-full w-full object-contain"/>

@@ -108,7 +108,7 @@ function Contact() {
     <main
       className=" relative min-h-screen overflow-hidden bg-cover bg-center bg-fixed px-6 pb-20 pt-32 text-white sm:px-12 md:px-20"
       style={{
-        backgroundImage: "url('/images/contact.png')",
+        backgroundImage: "url('/images/contact.jpg')",
       }}
     >
       {/* Dark Background Overlay */}
