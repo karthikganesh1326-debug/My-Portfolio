@@ -1,0 +1,32 @@
+
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #080912;
+  font-family: Arial, sans-serif;
+}
+.react-pdf__Page {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  background: white;
+}
+
+.react-pdf__Page canvas {
+  display: block;
+  max-width: 100% !important;
+  height: auto !important;
+}
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.035em;
+}
